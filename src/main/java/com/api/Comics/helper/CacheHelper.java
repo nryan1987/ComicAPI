@@ -9,7 +9,7 @@ import org.springframework.cache.CacheManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,6 +26,7 @@ public class CacheHelper {
         this.comicRepository = comicRepository;
     }
 
+    @Async
     public void loadComicsPageCache() {
         Cache comicsPageCache = cacheManager.getCache("comics-page-cache");
         if (comicsPageCache != null) {
@@ -53,8 +54,8 @@ public class CacheHelper {
         Cache comicsPageCache = cacheManager.getCache("comics-page-cache");
         if (comicsPageCache != null) {
             Cache.ValueWrapper valueWrapper = comicsPageCache.get(pageNumber);
-            if(valueWrapper != null) {
-                ConcurrentHashMap<Integer, Page<ComicEntity>> nativeCache = (ConcurrentHashMap <Integer, Page<ComicEntity>>) comicsPageCache.getNativeCache();
+            if (valueWrapper != null) {
+                ConcurrentHashMap<Integer, Page<ComicEntity>> nativeCache = (ConcurrentHashMap<Integer, Page<ComicEntity>>) comicsPageCache.getNativeCache();
                 return nativeCache.get(pageNumber);
             }
             log.warn("Comic page #{} not found.", pageNumber);
