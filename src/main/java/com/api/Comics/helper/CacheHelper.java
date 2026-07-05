@@ -13,6 +13,8 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 @Component
 @Slf4j
@@ -26,8 +28,15 @@ public class CacheHelper {
         this.comicRepository = comicRepository;
     }
 
-    @Async
-    public void loadComicsPageCache() {
+    public void loadComicPagesCache() {
+        log.info("Starting comic pages cache load.");
+        ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
+        Runnable task = this::loadComicPagesIntoCache;
+        executorService.execute(task);
+        executorService.shutdown();
+    }
+
+    private void loadComicPagesIntoCache() {
         Cache comicsPageCache = cacheManager.getCache("comics-page-cache");
         if (comicsPageCache != null) {
             log.info("cache is present");

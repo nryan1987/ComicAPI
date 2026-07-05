@@ -21,6 +21,6 @@ public class ComicsServiceRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         log.info("Application started");
-        cacheHelper.loadComicsPageCache();
+        cacheHelper.loadComicPagesCache();
     }
 }

@@ -146,7 +146,7 @@ public class ComicService {
 
             publisherService.addPublisher(new ArrayList<>(publishers));
             comicRepository.saveAll(entities);
-            cacheHelper.loadComicsPageCache(); //reload the cache after adding new comics
+            cacheHelper.loadComicPagesCache(); //reload the cache after adding new comics
         } catch (Exception e) {
             e.printStackTrace();
         }
