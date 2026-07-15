@@ -15,7 +15,7 @@ public class ComicModel {
 	
 	private double issue, pricePaid, value;
 	
-	private String title, storyTitle, publisher, picture, condition;
+	private String title, storyTitle, publisher, picture, grade;
 
 	private Timestamp recordCreationDate, lastUpdated;
 
