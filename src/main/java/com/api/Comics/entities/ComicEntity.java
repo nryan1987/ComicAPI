@@ -1,5 +1,6 @@
 package com.api.Comics.entities;
 
+import com.api.Comics.constants.Grade;
 import lombok.Data;
 
 import javax.persistence.*;
@@ -13,16 +14,38 @@ import java.util.List;
 public class ComicEntity {
 
     @Id
-    private int ComicID;
+    @Column(name = "ComicID")
+    private int comicID;
 
+    @Column(name = "Title")
+    private String title;
+
+    @Column(name = "Volume")
     private int volume;
 
-    private double issue, pricePaid, value;
+    @Column(name = "Issue")
+    private double issue;
 
-    @Column(name = "`condition`")
-    private String condition;
+    @Column(name = "publicationDate")
+    private LocalDate publicationDate;
 
-    private String title, storyTitle, publisher, picture;
+    @Column(name = "StoryTitle")
+    private String storyTitle;
+
+    @Column(name = "Publisher")
+    private String publisher;
+
+    @Column(name = "PricePaid")
+    private double pricePaid;
+
+    @Column(name = "Value")
+    private double value;
+
+    @Column(name = "Grade")
+    private Grade grade;
+
+    @Column(name = "Picture")
+    private String picture;
 
     //The values for RecordCreationDate and LastUpdated are handled on the DB side.
     @Column(name = "RecordCreationDate", insertable = false, updatable = false)
@@ -30,8 +53,6 @@ public class ComicEntity {
 
     @Column(name = "LastUpdated", insertable = false, updatable = false)
     private Timestamp lastUpdated;
-
-    private LocalDate publicationDate;
 
     @OneToMany(targetEntity = NoteEntity.class, cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "ComicID", referencedColumnName = "ComicID")

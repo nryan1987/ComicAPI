@@ -132,7 +132,6 @@ public class ComicService {
                 //Set default values
                 comicEntity.setComicID(ID.incrementAndGet());
                 comicEntity.setPublicationDate(LocalDate.of(today.getYear(), today.getMonthValue(), 1));
-                comicEntity.setCondition("MT 10.0");
                 publishers.add(comicEntity.getPublisher());
 
                 //Set Notes
